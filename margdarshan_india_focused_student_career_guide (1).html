@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MargDarshan — India-Focused Student Career Guide</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Devanagari for crisp bilingual support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              indigo: '#312e81',
+              primary: '#4338ca',
+              light: '#eef2ff',
+              saffron: '#f59e0b',
+              saffronDark: '#d97706',
+              emerald: '#059669',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Navigation & Safety Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-700 to-indigo-900 flex items-center justify-center text-white shadow-md">
+          <i class="fa-solid fa-compass text-lg text-amber-400"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl font-extrabold tracking-tight text-indigo-950">MargDarshan</h1>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+              मार्गदर्शन
+            </span>
+          </div>
+          <p id="ui-tagline" class="text-xs text-slate-500 hidden sm:block">
+            From career uncertainty to clear educational &amp; early career steps across India.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Language Toggle & Demo Persona Quick-Load -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Language Switcher -->
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Language toggle">
+          <button type="button" id="btn-lang-en" onclick="setLanguage('en')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-indigo-900 shadow-sm transition">
+            English
+          </button>
+          <button type="button" id="btn-lang-hi" onclick="setLanguage('hi')" class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-indigo-900 transition">
+            हिंदी
+          </button>
+        </div>
+
+        <!-- Quick Reset Button -->
+        <button type="button" onclick="resetApp()" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition flex items-center gap-1.5" title="Start Fresh">
+          <i class="fa-solid fa-rotate-right"></i>
+          <span class="hidden sm:inline" id="ui-reset">Reset</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Teen Safety & Privacy Guardrail Strip -->
+    <div class="bg-indigo-950 text-indigo-100 text-xs py-1.5 px-4">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+          <span id="ui-safety-banner">
+            <strong>Student Safety First:</strong> No sensitive personal data collected • Zero stranger messaging • Links point only to verified Indian portals.
+          </span>
+        </div>
+        <span class="text-indigo-300 font-medium">Prototype • Google PromptWars 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+    <!-- STEP 1: Hero & Competition Demo Personas + Stage/Profile Onboarding -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-indigo-900 p-6 sm:p-8 text-white">
+        <div class="max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-3">
+            <i class="fa-solid fa-sparkles"></i>
+            <span id="ui-hero-badge">Built for Indian Students • Low-Data &amp; Mobile Friendly</span>
+          </span>
+          <h2 id="ui-hero-title" class="text-2xl sm:text-3xl font-bold leading-tight mb-2">
+            Not sure what to study, which skills to build, or where to start?
+          </h2>
+          <p id="ui-hero-sub" class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+            Tell us your current stage, city, and budget. MargDarshan explains <em>why</em> a path fits you, connects you to authentic Indian resources (SWAYAM, AICTE, SIH), and builds a realistic checklist.
+          </p>
+        </div>
+
+        <!-- 1-Click Competition Demo Personas -->
+        <div class="mt-6 pt-5 border-t border-indigo-700/70">
+          <p id="ui-demo-label" class="text-xs uppercase tracking-wider font-semibold text-indigo-200 mb-3">
+            <i class="fa-solid fa-bolt text-amber-400 mr-1"></i> 1-Click Competition Demo Personas (Instant Walkthrough):
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="loadDemoPersona('rahul')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-indigo-950 font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-2">
+              <i class="fa-solid fa-user-graduate"></i>
+              <span>Load Demo: Rahul (After Class 10 • Chandigarh)</span>
+            </button>
+            <button type="button" onclick="loadDemoPersona('ananya')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-semibold text-xs sm:text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-laptop-code text-emerald-300"></i>
+              <span>Load Demo: Ananya (2nd Yr B.Sc. • Pune)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Onboarding Form Grid -->
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 text-sm font-bold flex items-center justify-center">1</span>
+            <span id="ui-step1-title">Your Current Stage &amp; Context</span>
+          </h3>
+          <span class="text-xs text-slate-500" id="ui-step1-hint">Takes 30 seconds • No login required</span>
+        </div>
+
+        <!-- Stage Selector Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <button type="button" id="stage-class10" onclick="selectStage('class10')" class="text-left p-5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/60 transition flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid fa-school text-lg"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-900 text-base" id="ui-stage10-title">After Class 10</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">Ages 15–17</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1" id="ui-stage10-desc">
+                Explore Science, Commerce, Arts/Humanities, or Vocational Diplomas, understand subject trade-offs, and plan Class 11–12 steps.
+              </p>
+            </div>
+          </button>
+
+          <button type="button" id="stage-college" onclick="selectStage('college')" class="text-left p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 transition flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid fa-building-columns text-lg"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-900 text-base" id="ui-stagecol-title">During College</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">UG / Diploma</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1" id="ui-stagecol-desc">
+                Bridge skill gaps, pick free verified courses, build portfolio projects, enter hackathons, and prepare for first internships.
+              </p>
+            </div>
+          </button>
+        </div>
+
+        <!-- City, Budget, and Interest Inputs -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- City / Region -->
+          <div>
+            <label for="input-city" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" id="ui-lbl-city">
+              City / Region
+            </label>
+            <select id="input-city" onchange="updateProfileState()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="Chandigarh">Chandigarh (Tricity)</option>
+              <option value="Pune">Pune / Maharashtra</option>
+              <option value="Bengaluru">Bengaluru / Karnataka</option>
+              <option value="Patna">Patna / Bihar</option>
+              <option value="Jaipur">Jaipur / Rajasthan</option>
+              <option value="Delhi NCR">Delhi NCR</option>
+              <option value="Remote / Tier-3 Town">Tier-2 / Tier-3 Town (Remote Focus)</option>
+            </select>
+          </div>
+
+          <!-- Budget Preference -->
+          <div>
+            <label for="input-budget" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" id="ui-lbl-budget">
+              Education / Course Budget
+            </label>
+            <select id="input-budget" onchange="updateProfileState()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="Free / Govt-Aided">Free / Govt-Aided Priority</option>
+              <option value="Moderate" selected>Moderate (Affordable Local / Online)</option>
+              <option value="Flexible">Flexible</option>
+            </select>
+          </div>
+
+          <!-- Current Academic Background -->
+          <div>
+            <label for="input-background" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" id="ui-lbl-bg">
+              Current Comfort Level
+            </label>
+            <select id="input-background" onchange="updateProfileState()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="Beginner — Starting from scratch">Beginner — Starting from scratch</option>
+              <option value="Moderate — Good with basics">Moderate — Good with basics</option>
+              <option value="Strong — Ready for hands-on projects">Strong — Ready for hands-on projects</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Interests / Strengths Multi-Select Chips -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2" id="ui-lbl-interests">
+            Select Interests or Strengths (Pick 1–3, or leave empty if unsure):
+          </label>
+          <div id="interest-chips" class="flex flex-wrap gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Guided AI Career Reasoning Assistant (Transparent & Safe) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left: Scenario-Based Q&A Flow (5 cols) -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between space-y-5">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-amber-100 text-amber-800 text-sm font-bold flex items-center justify-center">2</span>
+              <span id="ui-step2-title">Guided AI Discovery</span>
+            </h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600" id="qa-progress-badge">
+              3 Quick Questions
+            </span>
+          </div>
+
+          <p class="text-xs text-slate-500" id="ui-step2-desc">
+            Answer with what feels natural today. Choosing <strong>"Not sure yet"</strong> is completely okay—our reasoning adapts transparently.
+          </p>
+
+          <!-- Dynamic Scenario Questions Container -->
+          <div id="qa-container" class="space-y-4">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <button type="button" onclick="generateGuidance(true)" class="w-full py-3 px-4 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
+          <span id="ui-btn-generate">Update Transparent Career Guidance</span>
+        </button>
+      </div>
+
+      <!-- Right: "Why This Path?" Reasoning Card (7 cols) -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200">
+                <i class="fa-solid fa-lightbulb mr-1"></i> Suggestion — Not a Guarantee
+              </span>
+              <span class="text-xs text-slate-500" id="reasoning-stage-tag">Stage: After Class 10</span>
+            </div>
+            <h3 id="reasoning-headline" class="text-xl font-extrabold text-indigo-950 mt-2">
+              Suggested Focus: Commerce + Applied Mathematics &amp; Digital Business
+            </h3>
+          </div>
+        </div>
+
+        <!-- Explicit 3-Part Reasoning Breakdown -->
+        <div class="space-y-4">
+          <!-- 1. Student Inputs Used -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center gap-1.5">
+              <i class="fa-solid fa-sliders text-indigo-600"></i>
+              <span id="ui-lbl-inputs-used">1. Student Inputs Used</span>
+            </h4>
+            <p id="reasoning-inputs" class="text-sm text-slate-700 leading-relaxed">
+              Based on your Class 10 stage in Chandigarh, moderate budget preference, enjoyment of logical/math problems, and interest in building a business without relying heavily on lab-intensive science.
+            </p>
+          </div>
+
+          <!-- 2. Suggested Pathway & Concrete First Steps -->
+          <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1.5 flex items-center gap-1.5">
+              <i class="fa-solid fa-route text-indigo-700"></i>
+              <span id="ui-lbl-pathway-why">2. Why This Pathway Fits (Explained)</span>
+            </h4>
+            <p id="reasoning-why" class="text-sm text-slate-800 leading-relaxed">
+              Commerce paired with Applied Mathematics keeps doors open for B.Com (Hons), BBA, Chartered Accountancy (CA), Economics, and FinTech/Data Analytics—while keeping local college costs in Chandigarh much lower than private engineering degrees.
+            </p>
+          </div>
+
+          <!-- 3. Trade-offs, Missing Info & What to Verify -->
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-1.5 flex items-center gap-1.5">
+              <i class="fa-solid fa-scale-balanced text-amber-700"></i>
+              <span id="ui-lbl-tradeoffs">3. Trade-Offs &amp; What to Verify Before Deciding</span>
+            </h4>
+            <ul id="reasoning-tradeoffs" class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+              <li>Choosing Commerce closes traditional PCM engineering (JEE) and medical (NEET) routes.</li>
+              <li><strong>Verify locally:</strong> Check Class 11 subject combinations (specifically Applied Maths availability) at local Chandigarh Govt/aided senior secondary schools.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Dynamic Actionable Checklist & Progress Tracker -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 text-sm font-bold flex items-center justify-center">3</span>
+            <span id="ui-step3-title">Your Actionable Next-Step Checklist</span>
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5" id="ui-step3-desc">
+            Small, realistic actions you can start this week—no overwhelm.
+          </p>
+        </div>
+
+        <!-- Share Summary with Parent / Mentor CTA -->
+        <button type="button" onclick="openShareModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition flex items-center gap-2">
+          <i class="fa-solid fa-share-nodes"></i>
+          <span id="ui-btn-share">Share Summary with Parent / Mentor</span>
+        </button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="bg-slate-100 rounded-xl p-4 border border-slate-200">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-2">
+          <span id="progress-label">Progress: 1 of 4 steps completed</span>
+          <span id="progress-percent" class="text-emerald-700">25%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progress-bar-fill" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 25%"></div>
+        </div>
+      </div>
+
+      <!-- Checklist Items -->
+      <div id="checklist-items" class="space-y-2.5">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Add Custom Next Step -->
+      <form onsubmit="addCustomTask(event)" class="flex flex-col sm:flex-row gap-2.5 pt-2">
+        <input type="text" id="custom-task-input" placeholder="Add your own step (e.g., Ask school teacher about Applied Maths cutoff)..." class="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition shrink-0">
+          + Add Step
+        </button>
+      </form>
+    </section>
+
+    <!-- STEP 4: Trustworthy Indian Resource Discovery Directory -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-800 text-sm font-bold flex items-center justify-center">4</span>
+            <span id="ui-step4-title">Trustworthy Indian Resource Discovery</span>
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5" id="ui-step4-desc">
+            Curated official Indian portals &amp; illustrative pathway templates. Always verify current dates on the official link.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2" id="resource-filters">
+          <button type="button" onclick="filterResources('all')" data-filter="all" class="res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-700 text-white transition">
+            All Resources
+          </button>
+          <button type="button" onclick="filterResources('Course')" data-filter="Course" class="res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Courses (SWAYAM)
+          </button>
+          <button type="button" onclick="filterResources('Stream / Exam')" data-filter="Stream / Exam" class="res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Streams &amp; Exams
+          </button>
+          <button type="button" onclick="filterResources('Hackathon')" data-filter="Hackathon" class="res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Hackathons
+          </button>
+          <button type="button" onclick="filterResources('Internship')" data-filter="Internship" class="res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Internships
+          </button>
+        </div>
+      </div>
+
+      <!-- Resource Cards Grid -->
+      <div id="resource-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div>
+      <strong class="text-slate-700">MargDarshan Prototype</strong> • Designed for Google PromptWars 2026. Guidance is educational and non-binding.
+    </div>
+    <div class="flex items-center gap-4">
+      <span><i class="fa-solid fa-lock text-emerald-600 mr-1"></i> Zero PII Stored</span>
+      <span><i class="fa-solid fa-check-circle text-indigo-600 mr-1"></i> Official Portal Links Only</span>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: Report Outdated / Suspicious Listing -->
+  <div id="report-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h4 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-flag text-amber-600"></i>
+          <span>Report Outdated or Suspicious Listing</span>
+        </h4>
+        <button type="button" onclick="closeReportModal()" class="text-slate-400 hover:text-slate-700">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-600">
+        Flagging <strong id="report-resource-name" class="text-slate-900">Resource</strong> helps keep MargDarshan trustworthy for students across India.
+      </p>
+      <div class="space-y-2">
+        <label class="block text-xs font-bold text-slate-700">What issue did you notice?</label>
+        <select id="report-reason" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+          <option value="Outdated deadline or eligibility">Outdated deadline or eligibility details</option>
+          <option value="Broken or changed official link">Broken or changed official link</option>
+          <option value="Unexpected fee / misleading cost">Unexpected fee / misleading cost</option>
+          <option value="Suspicious external claim">Suspicious external claim</option>
+        </select>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeReportModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+          Cancel
+        </button>
+        <button type="button" onclick="submitReport()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">
+          Submit Flag
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Share Summary with Parent / Mentor -->
+  <div id="share-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h4 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-user-group text-emerald-600"></i>
+          <span>Parent / Mentor Discussion Summary</span>
+        </h4>
+        <button type="button" onclick="closeShareModal()" class="text-slate-400 hover:text-slate-700">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-600">
+        Share this structured summary with your parents, school counselor, or college mentor to discuss next steps together.
+      </p>
+      <textarea id="share-summary-text" rows="10" readonly class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3.5 text-xs font-mono text-slate-800 focus:outline-none"></textarea>
+      <div class="flex items-center justify-between gap-3">
+        <span id="copy-feedback" class="text-xs font-semibold text-emerald-700 hidden">
+          <i class="fa-solid fa-check-circle mr-1"></i> Copied to clipboard!
+        </span>
+        <div class="flex gap-2 ml-auto">
+          <button type="button" onclick="closeShareModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+            Close
+          </button>
+          <button type="button" onclick="copyShareSummary()" class="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold flex items-center gap-1.5">
+            <i class="fa-regular fa-copy"></i> Copy Summary
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Box (Replaces alert()) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2.5">
+    <i class="fa-solid fa-circle-info text-amber-400"></i>
+    <span id="toast-message">Notification</span>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    // Bilingual UI Dictionary (English & Hindi)
+    const i18n = {
+      en: {
+        tagline: "From career uncertainty to clear educational & early career steps across India.",
+        reset: "Reset",
+        safetyBanner: "Student Safety First: No sensitive personal data collected • Zero stranger messaging • Links point only to verified Indian portals.",
+        heroBadge: "Built for Indian Students • Low-Data & Mobile Friendly",
+        heroTitle: "Not sure what to study, which skills to build, or where to start?",
+        heroSub: "Tell us your current stage, city, and budget. MargDarshan explains why a path fits you, connects you to authentic Indian resources (SWAYAM, AICTE, SIH), and builds a realistic checklist.",
+        demoLabel: "1-Click Competition Demo Personas (Instant Walkthrough):",
+        step1Title: "Your Current Stage & Context",
+        step1Hint: "Takes 30 seconds • No login required",
+        stage10Title: "After Class 10",
+        stage10Desc: "Explore Science, Commerce, Arts/Humanities, or Vocational Diplomas, understand subject trade-offs, and plan Class 11–12 steps.",
+        stageColTitle: "During College",
+        stageColDesc: "Bridge skill gaps, pick free verified courses, build portfolio projects, enter hackathons, and prepare for first internships.",
+        lblCity: "City / Region",
+        lblBudget: "Education / Course Budget",
+        lblBg: "Current Comfort Level",
+        lblInterests: "Select Interests or Strengths (Pick 1–3, or leave empty if unsure):",
+        step2Title: "Guided AI Discovery",
+        step2Desc: "Answer with what feels natural today. Choosing 'Not sure yet' is completely okay—our reasoning adapts transparently.",
+        btnGenerate: "Update Transparent Career Guidance",
+        lblInputsUsed: "1. Student Inputs Used",
+        lblPathwayWhy: "2. Why This Pathway Fits (Explained)",
+        lblTradeoffs: "3. Trade-Offs & What to Verify Before Deciding",
+        step3Title: "Your Actionable Next-Step Checklist",
+        step3Desc: "Small, realistic actions you can start this week—no overwhelm.",
+        btnShare: "Share Summary with Parent / Mentor",
+        step4Title: "Trustworthy Indian Resource Discovery",
+        step4Desc: "Curated official Indian portals & illustrative pathway templates. Always verify current dates on the official link."
+      },
+      hi: {
+        tagline: "करियर की उलझन से भारत में शिक्षा और शुरुआती रोजगार के स्पष्ट कदमों तक।",
+        reset: "रीसेट",
+        safetyBanner: "छात्र सुरक्षा सर्वोपरि: कोई संवेदनशील डेटा नहीं • अनजान लोगों से चैट नहीं • केवल आधिकारिक भारतीय पोर्टल लिंक।",
+        heroBadge: "भारतीय छात्रों के लिए निर्मित • कम डेटा और मोबाइल फ्रेंडली",
+        heroTitle: "समझ नहीं आ रहा कि क्या पढ़ें, कौन से कौशल सीखें, या कहाँ से शुरुआत करें?",
+        heroSub: "अपना चरण, शहर और बजट चुनें। मार्गदर्शन (MargDarshan) बताता है कि कोई रास्ता आपके लिए क्यों उपयुक्त है और विश्वसनीय भारतीय संसाधनों से जोड़ता है।",
+        demoLabel: "1-क्लिक डेमो प्रोफ़ाइल (तुरंत देखें):",
+        step1Title: "आपका वर्तमान चरण और विवरण",
+        step1Hint: "30 सेकंड • लॉगिन की आवश्यकता नहीं",
+        stage10Title: "कक्षा 10 के बाद (After Class 10)",
+        stage10Desc: "साइंस, कॉमर्स, आर्ट्स या वोकेशनल डिप्लोमा के विकल्प समझें और कक्षा 11–12 के सही कदम तय करें।",
+        stageColTitle: "कॉलेज के दौरान (During College)",
+        stageColDesc: "स्किल गैप पहचानें, मुफ्त कोर्स चुनें, प्रोजेक्ट बनाएं, हैकाथॉन में भाग लें और इंटर्नशिप की तैयारी करें।",
+        lblCity: "शहर / क्षेत्र",
+        lblBudget: "शिक्षा / कोर्स बजट",
+        lblBg: "वर्तमान तैयारी स्तर",
+        lblInterests: "रुचियां या ताकत चुनें (1–3 चुनें, या अनिश्चित होने पर खाली छोड़ें):",
+        step2Title: "मार्गदर्शक AI खोज (प्रश्नोत्तरी)",
+        step2Desc: "जो स्वाभाविक लगे वह चुनें। 'अभी तय नहीं' चुनना भी बिल्कुल ठीक है।",
+        btnGenerate: "पारदर्शी करियर मार्गदर्शन अपडेट करें",
+        lblInputsUsed: "1. उपयोग किए गए छात्र विवरण",
+        lblPathwayWhy: "2. यह रास्ता क्यों उपयुक्त है (तर्क)",
+        lblTradeoffs: "3. सीमाएं और निर्णय से पहले क्या जांचें",
+        step3Title: "आपकी व्यावहारिक कार्य सूची (Checklist)",
+        step3Desc: "छोटे, वास्तविक कदम जिन्हें आप इसी सप्ताह शुरू कर सकते हैं।",
+        btnShare: "माता-पिता / मेंटर के साथ सारांश साझा करें",
+        step4Title: "विश्वसनीय भारतीय संसाधन निर्देशिका",
+        step4Desc: "आधिकारिक भारतीय पोर्टल और उदाहरण टेम्पलेट। कृपया आधिकारिक लिंक पर नवीनतम तिथियां अवश्य जांचें।"
+      }
+    };
+
+    // Interest Chips Options
+    const INTEREST_OPTIONS = [
+      "Logic & Math",
+      "Business & Finance",
+      "Data & Coding",
+      "Building Things / Engineering",
+      "Design & Storytelling",
+      "Healthcare & Biology",
+      "Public Service & Law"
+    ];
+
+    // Guided Questions per Stage
+    const STAGE_QUESTIONS = {
+      class10: [
+        {
+          id: "q1",
+          question: "Which classroom activity feels most engaging to you?",
+          options: [
+            "Solving number puzzles & practical math",
+            "Understanding how shops, money & businesses work",
+            "Science experiments & how machines operate",
+            "Writing, history, society & creative expression",
+            "Not sure yet / A bit of both"
+          ]
+        },
+        {
+          id: "q2",
+          question: "How do you feel about high-pressure competitive entrance exams right now?",
+          options: [
+            "Ready to prepare steadily for national exams",
+            "Prefer skill-based & local college pathways first",
+            "Not sure yet — want to keep options open"
+          ]
+        },
+        {
+          id: "q3",
+          question: "What is your preferred learning medium?",
+          options: [
+            "English",
+            "Hindi / Bilingual support",
+            "Comfortable with both"
+          ]
+        }
+      ],
+      college: [
+        {
+          id: "q1",
+          question: "What is your most immediate goal over the next 3–4 months?",
+          options: [
+            "Learn an industry-relevant skill from scratch",
+            "Build 1–2 solid portfolio projects",
+            "Participate in a national hackathon (e.g., SIH)",
+            "Apply for my first beginner internship",
+            "Not sure yet — need a structured starting plan"
+          ]
+        },
+        {
+          id: "q2",
+          question: "How much weekly time can you realistically commit outside college classes?",
+          options: [
+            "3–5 hours/week (Light & steady)",
+            "6–10 hours/week (Focused builder)",
+            "Not sure yet"
+          ]
+        },
+        {
+          id: "q3",
+          question: "Which work environment appeals to you most?",
+          options: [
+            "Remote / Flexible digital work",
+            "Local office / Hybrid in my city",
+            "Open to any genuine learning opportunity"
+          ]
+        }
+      ]
+    };
+
+    // Curated Indian Resources (Official Portals + Illustrative Pathway Cards)
+    const INITIAL_RESOURCES = [
+      {
+        id: "res-1",
+        stage: "both",
+        category: "Course",
+        title: "SWAYAM & NPTEL Free Certification Courses",
+        tag: "Official Govt Portal",
+        eligibility: "Class 11–12 & College Students (Open to all)",
+        location: "Online / Remote (Pan-India)",
+        cost: "Free to learn (Optional exam fee ~₹1,000)",
+        freshness: "Verified Portal • Check Current Semester Dates",
+        url: "https://swayam.gov.in",
+        domain: "swayam.gov.in",
+        description: "MoE Govt of India platform offering free courses in Accounting, Python, Data Science, Communication, and Engineering from IITs/IIMs/NCERT.",
+        flagged: false
+      },
+      {
+        id: "res-2",
+        stage: "class10",
+        category: "Stream / Exam",
+        title: "CBSE / State Board Stream & Applied Maths Guide (NCERT)",
+        tag: "Illustrative Curriculum Reference",
+        eligibility: "Students completing Class 10",
+        location: "Local Schools / State Boards Across India",
+        cost: "Govt / Aided School Fees or NCERT Free Textbooks",
+        freshness: "Verified Portal • Check School Subject Availability",
+        url: "https://ncert.nic.in",
+        domain: "ncert.nic.in",
+        description: "Official NCERT syllabus & textbook portal. Ideal for comparing Science (PCM/PCB), Commerce with Applied Maths, and Humanities subject combinations.",
+        flagged: false
+      },
+      {
+        id: "res-3",
+        stage: "college",
+        category: "Hackathon",
+        title: "Smart India Hackathon (SIH) — Student Innovation Track",
+        tag: "Official National Initiative",
+        eligibility: "Enrolled College Students (Teams of 6 via Institute SPOC)",
+        location: "Hybrid / Nodal Centers Across India",
+        cost: "Free (No registration fee for students)",
+        freshness: "Annual Cycle • Verify Problem Statements on Portal",
+        url: "https://www.sih.gov.in",
+        domain: "sih.gov.in",
+        description: "India's flagship nationwide hackathon solving real ministry & industry problem statements. Great for beginners to build teamwork and portfolio proof.",
+        flagged: false
+      },
+      {
+        id: "res-4",
+        stage: "college",
+        category: "Internship",
+        title: "AICTE National Internship Portal",
+        tag: "Official Govt Aggregator",
+        eligibility: "Undergraduate & Diploma Students in India",
+        location: "Remote & City-Specific (Bengaluru, Pune, Delhi, etc.)",
+        cost: "Free to apply (Stipend varies by listing)",
+        freshness: "Live Listings • Verify Organization Details Before Applying",
+        url: "https://internship.aicte-india.org",
+        domain: "internship.aicte-india.org",
+        description: "Official AICTE portal connecting college students with government bodies, smart city projects, and verified private-sector internships.",
+        flagged: false
+      },
+      {
+        id: "res-5",
+        stage: "both",
+        category: "Stream / Exam",
+        title: "National Career Service (NCS) — Career & Skill Guidance",
+        tag: "Official Ministry Portal",
+        eligibility: "Students (15+) & Early Job Seekers",
+        location: "Online + Model Career Centers Across India",
+        cost: "Free",
+        freshness: "Verified Govt Portal • Updated Continuously",
+        url: "https://www.ncs.gov.in",
+        domain: "ncs.gov.in",
+        description: "Ministry of Labour & Employment portal featuring career profiles, local skill training centers, and entry-level job readiness resources.",
+        flagged: false
+      },
+      {
+        id: "res-6",
+        stage: "college",
+        category: "Course",
+        title: "Skill India Digital Hub (SIDH)",
+        tag: "Official Govt Portal",
+        eligibility: "Students & Youth across India (Multilingual)",
+        location: "Mobile-First / Online",
+        cost: "Free",
+        freshness: "Verified Portal • Check Course Enrollment",
+        url: "https://www.skillindiadigital.gov.in",
+        domain: "skillindiadigital.gov.in",
+        description: "Bilingual and regional-language short courses in digital literacy, data analytics, retail/finance basics, and workplace readiness.",
+        flagged: false
+      }
+    ];
+
+    // Application State
+    let state = {
+      lang: "en",
+      stage: "class10",
+      city: "Chandigarh",
+      budget: "Moderate",
+      background: "Beginner — Starting from scratch",
+      interests: ["Logic & Math", "Business & Finance"],
+      answers: {
+        q1: "Solving number puzzles & practical math",
+        q2: "Prefer skill-based & local college pathways first",
+        q3: "English"
+      },
+      checklist: [],
+      resourceFilter: "all",
+      resources: JSON.parse(JSON.stringify(INITIAL_RESOURCES)),
+      reportingResourceId: null
+    };
+
+    // Initialize Application
+    window.onload = function () {
+      renderInterestChips();
+      renderQuestions();
+      generateGuidance(false);
+      renderResources();
+    };
+
+    // Language Switcher
+    function setLanguage(lang) {
+      state.lang = lang;
+      const t = i18n[lang];
+
+      document.getElementById("ui-tagline").textContent = t.tagline;
+      document.getElementById("ui-reset").textContent = t.reset;
+      document.getElementById("ui-safety-banner").innerHTML = t.safetyBanner;
+      document.getElementById("ui-hero-badge").textContent = t.heroBadge;
+      document.getElementById("ui-hero-title").textContent = t.heroTitle;
+      document.getElementById("ui-hero-sub").textContent = t.heroSub;
+      document.getElementById("ui-demo-label").innerHTML = `<i class="fa-solid fa-bolt text-amber-400 mr-1"></i> ${t.demoLabel}`;
+      document.getElementById("ui-step1-title").textContent = t.step1Title;
+      document.getElementById("ui-step1-hint").textContent = t.step1Hint;
+      document.getElementById("ui-stage10-title").textContent = t.stage10Title;
+      document.getElementById("ui-stage10-desc").textContent = t.stage10Desc;
+      document.getElementById("ui-stagecol-title").textContent = t.stageColTitle;
+      document.getElementById("ui-stagecol-desc").textContent = t.stageColDesc;
+      document.getElementById("ui-lbl-city").textContent = t.lblCity;
+      document.getElementById("ui-lbl-budget").textContent = t.lblBudget;
+      document.getElementById("ui-lbl-bg").textContent = t.lblBg;
+      document.getElementById("ui-lbl-interests").textContent = t.lblInterests;
+      document.getElementById("ui-step2-title").textContent = t.step2Title;
+      document.getElementById("ui-step2-desc").textContent = t.step2Desc;
+      document.getElementById("ui-btn-generate").textContent = t.btnGenerate;
+      document.getElementById("ui-lbl-inputs-used").textContent = t.lblInputsUsed;
+      document.getElementById("ui-lbl-pathway-why").textContent = t.lblPathwayWhy;
+      document.getElementById("ui-lbl-tradeoffs").textContent = t.lblTradeoffs;
+      document.getElementById("ui-step3-title").textContent = t.step3Title;
+      document.getElementById("ui-step3-desc").textContent = t.step3Desc;
+      document.getElementById("ui-btn-share").textContent = t.btnShare;
+      document.getElementById("ui-step4-title").textContent = t.step4Title;
+      document.getElementById("ui-step4-desc").textContent = t.step4Desc;
+
+      // Update toggle styling
+      const btnEn = document.getElementById("btn-lang-en");
+      const btnHi = document.getElementById("btn-lang-hi");
+      if (lang === "en") {
+        btnEn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-indigo-900 shadow-sm transition";
+        btnHi.className = "px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-indigo-900 transition";
+      } else {
+        btnHi.className = "px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-indigo-900 shadow-sm transition";
+        btnEn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-indigo-900 transition";
+      }
+
+      showToast(lang === "hi" ? "भाषा हिंदी में अपडेट की गई" : "Language switched to English");
+    }
+
+    // 1-Click Competition Demo Personas
+    function loadDemoPersona(persona) {
+      if (persona === "rahul") {
+        state.stage = "class10";
+        state.city = "Chandigarh";
+        state.budget = "Moderate";
+        state.background = "Beginner — Starting from scratch";
+        state.interests = ["Logic & Math", "Business & Finance"];
+        state.answers = {
+          q1: "Solving number puzzles & practical math",
+          q2: "Prefer skill-based & local college pathways first",
+          q3: "English"
+        };
+        syncFormInputs();
+        selectStage("class10", false);
+        generateGuidance(false);
+        showToast("Loaded Demo Persona: Rahul (Class 10 • Chandigarh)");
+      } else if (persona === "ananya") {
+        state.stage = "college";
+        state.city = "Pune";
+        state.budget = "Free / Govt-Aided";
+        state.background = "Moderate — Good with basics";
+        state.interests = ["Data & Coding", "Logic & Math"];
+        state.answers = {
+          q1: "Build 1–2 solid portfolio projects",
+          q2: "6–10 hours/week (Focused builder)",
+          q3: "Remote / Flexible digital work"
+        };
+        syncFormInputs();
+        selectStage("college", false);
+        generateGuidance(false);
+        showToast("Loaded Demo Persona: Ananya (2nd Yr B.Sc. • Pune)");
+      }
+    }
+
+    function syncFormInputs() {
+      document.getElementById("input-city").value = state.city;
+      document.getElementById("input-budget").value = state.budget;
+      document.getElementById("input-background").value = state.background;
+      renderInterestChips();
+    }
+
+    function selectStage(stage, triggerUpdate = true) {
+      state.stage = stage;
+      const card10 = document.getElementById("stage-class10");
+      const cardCol = document.getElementById("stage-college");
+
+      if (stage === "class10") {
+        card10.className = "text-left p-5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/60 transition flex items-start gap-4";
+        card10.querySelector("div").className = "w-11 h-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5";
+        cardCol.className = "text-left p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 transition flex items-start gap-4";
+        cardCol.querySelector("div").className = "w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 mt-0.5";
+      } else {
+        cardCol.className = "text-left p-5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/60 transition flex items-start gap-4";
+        cardCol.querySelector("div").className = "w-11 h-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5";
+        card10.className = "text-left p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 transition flex items-start gap-4";
+        card10.querySelector("div").className = "w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 mt-0.5";
+      }
+
+      if (triggerUpdate) {
+        const qs = STAGE_QUESTIONS[stage];
+        state.answers = {
+          q1: qs[0].options[0],
+          q2: qs[1].options[0],
+          q3: qs[2].options[0]
+        };
+      }
+
+      renderQuestions();
+      if (triggerUpdate) {
+        generateGuidance(false);
+      }
+    }
+
+    function updateProfileState() {
+      state.city = document.getElementById("input-city").value;
+      state.budget = document.getElementById("input-budget").value;
+      state.background = document.getElementById("input-background").value;
+      generateGuidance(false);
+    }
+
+    function renderInterestChips() {
+      const container = document.getElementById("interest-chips");
+      container.innerHTML = "";
+      INTEREST_OPTIONS.forEach((interest) => {
+        const active = state.interests.includes(interest);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => toggleInterest(interest);
+        btn.className = active
+          ? "px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-700 text-white shadow-xs transition flex items-center gap-1.5"
+          : "px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5";
+        btn.innerHTML = active
+          ? `<i class="fa-solid fa-check text-amber-300"></i> ${interest}`
+          : `+ ${interest}`;
+        container.appendChild(btn);
+      });
+    }
+
+    function toggleInterest(interest) {
+      if (state.interests.includes(interest)) {
+        state.interests = state.interests.filter((i) => i !== interest);
+      } else {
+        if (state.interests.length >= 3) {
+          state.interests.shift();
+        }
+        state.interests.push(interest);
+      }
+      renderInterestChips();
+      generateGuidance(false);
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("qa-container");
+      const questions = STAGE_QUESTIONS[state.stage];
+      container.innerHTML = "";
+
+      questions.forEach((q, idx) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2";
+
+        const label = document.createElement("label");
+        label.className = "block text-xs font-bold text-slate-800";
+        label.textContent = `Q${idx + 1}. ${q.question}`;
+
+        const select = document.createElement("select");
+        select.className = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500";
+        select.onchange = (e) => {
+          state.answers[q.id] = e.target.value;
+        };
+
+        q.options.forEach((opt) => {
+          const optionEl = document.createElement("option");
+          optionEl.value = opt;
+          optionEl.textContent = opt;
+          if (state.answers[q.id] === opt) {
+            optionEl.selected = true;
+          }
+          select.appendChild(optionEl);
+        });
+
+        wrapper.appendChild(label);
+        wrapper.appendChild(select);
+        container.appendChild(wrapper);
+      });
+    }
+
+    // Transparent AI Career Reasoning Generator
+    function generateGuidance(notify = true) {
+      const { stage, city, budget, background, interests, answers } = state;
+      const stageTag = document.getElementById("reasoning-stage-tag");
+      const headline = document.getElementById("reasoning-headline");
+      const inputsEl = document.getElementById("reasoning-inputs");
+      const whyEl = document.getElementById("reasoning-why");
+      const tradeoffsEl = document.getElementById("reasoning-tradeoffs");
+
+      const interestText = interests.length > 0 ? interests.join(", ") : "Exploring / Undecided";
+      const isUncertain =
+        interests.length === 0 ||
+        Object.values(answers).some((a) => a.toLowerCase().includes("not sure"));
+
+      if (stage === "class10") {
+        stageTag.textContent = `Stage: After Class 10 • ${city}`;
+        inputsEl.textContent = `Class 10 student in ${city} • Budget: ${budget} • Comfort: ${background} • Interests: ${interestText} • Preference: "${answers.q1}".`;
+
+        if (interests.includes("Building Things / Engineering") || interests.includes("Healthcare & Biology")) {
+          const isBio = interests.includes("Healthcare & Biology");
+          headline.textContent = isBio
+            ? "Suggested Focus: Science (PCB) + Allied Health / Life Sciences"
+            : "Suggested Focus: Science (PCM) + Computer Science / Polytechnic Option";
+          whyEl.textContent = isBio
+            ? `Your interest in ${interestText} aligns with Class 11–12 Biology, Chemistry, and Physics. Beyond MBBS, this opens B.Sc. Biotechnology, Pharmacy, Nursing, and Nutrition degrees in ${city} and across India.`
+            : `Your interest in ${interestText} fits Science (PCM). Keeping Computer Science as your 5th subject builds early coding foundations while keeping B.Tech, B.Sc. CS, and Govt Polytechnic diplomas open within a ${budget} budget.`;
+          tradeoffsEl.innerHTML = `
+            <li>Science streams require steady quantitative and lab discipline across Classes 11 and 12.</li>
+            <li><strong>Verify locally in ${city}:</strong> Compare Govt/aided senior secondary school cutoffs vs. Polytechnic diploma seats before finalizing.</li>
+            ${isUncertain ? "<li><em>Because you marked 'Not sure yet', shadow or speak with one Class 12 Science student this week before locking subjects.</em></li>" : ""}
+          `;
+        } else if (interests.includes("Design & Storytelling") || interests.includes("Public Service & Law")) {
+          headline.textContent = "Suggested Focus: Humanities / Arts + Economics or Legal/Design Foundations";
+          whyEl.textContent = `With interests in ${interestText} and a ${budget} budget in ${city}, Humanities with Economics, Political Science, or Fine Arts builds strong analytical writing and prepares you for CUET, CLAT, NID/UCEED, or BA (Hons) degrees.`;
+          tradeoffsEl.innerHTML = `
+            <li>Humanities does not allow direct entry into pure engineering or medical degrees later.</li>
+            <li><strong>Verify locally in ${city}:</strong> Check whether your preferred Class 11 school offers Economics or Applied Maths alongside Humanities to maximize college eligibility.</li>
+          `;
+        } else {
+          // Default / Rahul Demo Persona (Commerce + Applied Maths)
+          headline.textContent = "Suggested Focus: Commerce + Applied Mathematics & Digital Business";
+          whyEl.textContent = `Based on your preference for "${answers.q1}" and a ${budget} budget in ${city}, Commerce paired with Applied Mathematics bridges math logic with practical business skills. It prepares you for B.Com (Hons), BBA, CA/CMA, and FinTech/Data Analytics without high private engineering tuition.`;
+          tradeoffsEl.innerHTML = `
+            <li>Choosing Commerce closes traditional PCM engineering (JEE) and medical (NEET) pathways.</li>
+            <li><strong>Verify locally in ${city}:</strong> Confirm whether your target Class 11 schools offer <em>Applied Mathematics (Code 241)</em> alongside Accountancy and Economics.</li>
+            ${isUncertain ? "<li><em>Since some preferences are still open, try a free 2-week NCERT/SWAYAM intro module in Accounting & Economics before Class 11 admissions close.</em></li>" : ""}
+          `;
+        }
+
+        // Tailor Checklist for Class 10
+        state.checklist = [
+          {
+            id: "c1",
+            text: `Discuss ${headline.textContent.replace("Suggested Focus: ", "")} trade-offs with parents & school teacher`,
+            done: true
+          },
+          {
+            id: "c2",
+            text: `List 3 Govt/aided or affordable Class 11 schools in ${city} and check subject combinations`,
+            done: false
+          },
+          {
+            id: "c3",
+            text: "Explore free NCERT Class 11 introductory chapters on ncert.nic.in or SWAYAM",
+            done: false
+          },
+          {
+            id: "c4",
+            text: "Create a simple 1-page comparison of fees, commute time, and backup diploma/degree options",
+            done: false
+          }
+        ];
+      } else {
+        // During College Stage
+        stageTag.textContent = `Stage: During College • ${city}`;
+        inputsEl.textContent = `College student in ${city} • Budget: ${budget} • Comfort: ${background} • Interests: ${interestText} • Immediate Goal: "${answers.q1}".`;
+
+        if (interests.includes("Data & Coding") || interests.includes("Logic & Math")) {
+          headline.textContent = "Suggested Focus: Python + SQL Foundations → 1 Data/Web Mini-Project → AICTE / SIH";
+          whyEl.textContent = `Rather than collecting random certificates, employers and internship mentors look for proof of work. With "${answers.q2}" available and a ${budget} budget, completing one structured SWAYAM/NPTEL course and publishing 1 clean GitHub project tailored to Indian public datasets builds immediate credibility.`;
+          tradeoffsEl.innerHTML = `
+            <li>Avoid jumping across 4 programming languages at once; stick to one stack (e.g., Python + SQL or HTML/JS) for 6 weeks.</li>
+            <li><strong>Verify before applying:</strong> Never pay money for an "internship offer"—use verified portals like AICTE Internship Portal or college placement cells.</li>
+          `;
+        } else {
+          headline.textContent = "Suggested Focus: Domain Portfolio Project + Communication Proof + Verified Entry Internships";
+          whyEl.textContent = `For students focusing on ${interestText} in ${city}, combining a free Skill India / SWAYAM domain course with a tangible case-study portfolio (e.g., market research, UX redesign, or policy brief) sets you apart from generic resumes.`;
+          tradeoffsEl.innerHTML = `
+            <li>Non-coding internships often prioritize strong writing, spreadsheet comfort, and clear project samples over exam scores.</li>
+            <li><strong>Verify before applying:</strong> Check stipend terms, remote/hybrid hours, and organization authenticity on NCS or AICTE portals.</li>
+          `;
+        }
+
+        state.checklist = [
+          {
+            id: "col1",
+            text: "Enroll in 1 free foundational course on SWAYAM / Skill India Digital matching your target skill",
+            done: true
+          },
+          {
+            id: "col2",
+            text: "Build 1 beginner portfolio mini-project (solve a real local or campus problem in 2 weeks)",
+            done: false
+          },
+          {
+            id: "col3",
+            text: "Find 5 teammates & check your college SPOC for Smart India Hackathon (sih.gov.in)",
+            done: false
+          },
+          {
+            id: "col4",
+            text: `Create a clean 1-page resume and shortlist 5 verified listings on AICTE Internship Portal (${city} / Remote)`,
+            done: false
+          }
+        ];
+      }
+
+      renderChecklist();
+      if (notify) {
+        showToast("Updated transparent career reasoning & personalized checklist!");
+      }
+    }
+
+    // Checklist Rendering & Progress
+    function renderChecklist() {
+      const container = document.getElementById("checklist-items");
+      container.innerHTML = "";
+
+      state.checklist.forEach((item) => {
+        const row = document.createElement("label");
+        row.className = `flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition ${
+          item.done
+            ? "bg-emerald-50/70 border-emerald-200 text-slate-500"
+            : "bg-white border-slate-200 hover:border-indigo-300 text-slate-800"
+        }`;
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = item.done;
+        checkbox.className = "mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer";
+        checkbox.onchange = () => toggleChecklistItem(item.id);
+
+        const span = document.createElement("span");
+        span.className = `text-sm font-medium leading-snug ${item.done ? "line-through" : ""}`;
+        span.textContent = item.text;
+
+        row.appendChild(checkbox);
+        row.appendChild(span);
+        container.appendChild(row);
+      });
+
+      updateProgressBar();
+    }
+
+    function toggleChecklistItem(id) {
+      state.checklist = state.checklist.map((item) =>
+        item.id === id ? { ...item, done: !item.done } : item
+      );
+      renderChecklist();
+    }
+
+    function addCustomTask(e) {
+      e.preventDefault();
+      const input = document.getElementById("custom-task-input");
+      const val = input.value.trim();
+      if (!val) return;
+      state.checklist.push({
+        id: "custom-" + Date.now(),
+        text: val,
+        done: false
+      });
+      input.value = "";
+      renderChecklist();
+      showToast("Added custom step to your checklist!");
+    }
+
+    function updateProgressBar() {
+      const total = state.checklist.length;
+      const done = state.checklist.filter((i) => i.done).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+      document.getElementById("progress-label").textContent = `Progress: ${done} of ${total} steps completed`;
+      document.getElementById("progress-percent").textContent = `${pct}%`;
+      document.getElementById("progress-bar-fill").style.width = `${pct}%`;
+    }
+
+    // Resource Directory Filtering & Rendering
+    function filterResources(category) {
+      state.resourceFilter = category;
+      document.querySelectorAll(".res-filter-btn").forEach((btn) => {
+        if (btn.getAttribute("data-filter") === category) {
+          btn.className = "res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-700 text-white transition";
+        } else {
+          btn.className = "res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        }
+      });
+      renderResources();
+    }
+
+    function renderResources() {
+      const grid = document.getElementById("resource-grid");
+      grid.innerHTML = "";
+
+      const filtered = state.resources.filter((res) => {
+        if (state.resourceFilter === "all") return true;
+        return res.category === state.resourceFilter;
+      });
+
+      filtered.forEach((res) => {
+        const card = document.createElement("div");
+        card.className = `rounded-2xl border p-5 flex flex-col justify-between space-y-4 transition ${
+          res.flagged
+            ? "bg-amber-50/70 border-amber-300"
+            : "bg-slate-50/60 border-slate-200 hover:border-indigo-300 hover:bg-white"
+        }`;
+
+        card.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-900">
+                ${res.category}
+              </span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${
+                res.flagged
+                  ? "bg-amber-200 text-amber-900"
+                  : "bg-emerald-100 text-emerald-800"
+              }">
+                <i class="fa-solid ${res.flagged ? "fa-triangle-exclamation" : "fa-circle-check"} mr-1"></i>
+                ${res.flagged ? "Flagged for Review" : res.tag}
+              </span>
+            </div>
+
+            <div>
+              <h4 class="text-base font-bold text-slate-900">${res.title}</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">${res.description}</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-1.5 text-xs bg-white p-3 rounded-xl border border-slate-200/80">
+              <div><strong class="text-slate-700">Eligibility:</strong> <span class="text-slate-600">${res.eligibility}</span></div>
+              <div><strong class="text-slate-700">Location:</strong> <span class="text-slate-600">${res.location}</span></div>
+              <div><strong class="text-slate-700">Estimated Cost:</strong> <span class="text-emerald-700 font-semibold">${res.cost}</span></div>
+              <div><strong class="text-slate-700">Freshness:</strong> <span class="text-slate-500">${res.freshness}</span></div>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200/80 flex items-center justify-between gap-2">
+            <a href="${res.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 hover:text-indigo-900">
+              <span>Visit Official Portal (${res.domain})</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+            </a>
+
+            <button type="button" onclick="openReportModal('${res.id}')" class="text-xs font-medium text-slate-500 hover:text-amber-700 flex items-center gap-1 transition">
+              <i class="fa-regular fa-flag"></i>
+              <span>${res.flagged ? "Flagged" : "Report Issue"}</span>
+            </button>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    // Report Outdated / Suspicious Modal Handlers
+    function openReportModal(resourceId) {
+      const res = state.resources.find((r) => r.id === resourceId);
+      if (!res) return;
+      state.reportingResourceId = resourceId;
+      document.getElementById("report-resource-name").textContent = res.title;
+      document.getElementById("report-modal").classList.remove("hidden");
+    }
+
+    function closeReportModal() {
+      state.reportingResourceId = null;
+      document.getElementById("report-modal").classList.add("hidden");
+    }
+
+    function submitReport() {
+      if (!state.reportingResourceId) return;
+      const reason = document.getElementById("report-reason").value;
+      state.resources = state.resources.map((r) =>
+        r.id === state.reportingResourceId
+          ? { ...r, flagged: true, freshness: `Flagged (${reason}) • Under Verification` }
+          : r
+      );
+      closeReportModal();
+      renderResources();
+      showToast("Thank you! Listing flagged for review to protect fellow students.");
+    }
+
+    // Share Summary with Parent / Mentor Modal Handlers
+    function openShareModal() {
+      const headline = document.getElementById("reasoning-headline").textContent;
+      const why = document.getElementById("reasoning-why").textContent;
+      const checklistLines = state.checklist
+        .map((item, idx) => `${item.done ? "[x]" : "[ ]"} Step ${idx + 1}: ${item.text}`)
+        .join("\n");
+
+      const summary = [
+        "MARGDARSHAN — STUDENT CAREER & EDUCATION SUMMARY",
+        "--------------------------------------------------",
+        `Stage: ${state.stage === "class10" ? "After Class 10" : "During College"}`,
+        `City / Region: ${state.city}`,
+        `Budget Preference: ${state.budget}`,
+        `Interests / Strengths: ${state.interests.join(", ") || "Exploring"}`,
+        "",
+        `${headline}`,
+        `Reasoning: ${why}`,
+        "",
+        "PLANNED NEXT STEPS:",
+        checklistLines,
+        "",
+        "Note: Generated via MargDarshan (Educational guidance; verify official portal dates together)."
+      ].join("\n");
+
+      document.getElementById("share-summary-text").value = summary;
+      document.getElementById("copy-feedback").classList.add("hidden");
+      document.getElementById("share-modal").classList.remove("hidden");
+    }
+
+    function closeShareModal() {
+      document.getElementById("share-modal").classList.add("hidden");
+    }
+
+    function copyShareSummary() {
+      const textarea = document.getElementById("share-summary-text");
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+        document.getElementById("copy-feedback").classList.remove("hidden");
+        showToast("Summary copied! Ready to paste on WhatsApp or email.");
+      } catch (err) {
+        showToast("Please select the text and press Ctrl+C / Copy.");
+      }
+    }
+
+    // Reset App to Default
+    function resetApp() {
+      state.resources = JSON.parse(JSON.stringify(INITIAL_RESOURCES));
+      state.resourceFilter = "all";
+      loadDemoPersona("rahul");
+      filterResources("all");
+      showToast("Reset to default guided state.");
+    }
+
+    // Non-blocking Toast Message
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-message").textContent = msg;
+      box.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
